@@ -33,10 +33,6 @@ function doPost(request) {
 
  //1次元配列に変換した ID_data(A列)の中に、userIdが含まれているかチェック
  var i = arrData.indexOf(userId);
- //s
- Logger.log("event.type: " + event.type);
- Logger.log("i: " + i);
- //e
  if(event.type=="follow" && i==-1  ){
 //  if(i==-1){
   k = STsheet.getLastRow()+1
@@ -201,8 +197,10 @@ STsheet.getRange(i+1,8).setValue("会員未登録");
 Members_card(event.replyToken,member_name,membership_number,member_qr,menber_point)
 
 }else{
-  //話しかけられた時の応答メッセージです。
-  replyToUser(event.replyToken, "質問がございましたら、本内容を店舗担当が確認次第ご連絡いたします。少々お待ちください。")
+// Dify.appendRow([event.message.text])
+        handleTextMessage(event);
+
+  // replyToUser(event.replyToken, "質問がございましたら、本内容を店舗担当が確認次第ご連絡いたします。少々お待ちください。")
 }
 
 
